@@ -1,2 +1,360 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Loading</title></head><body>Loading</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة الموضوع الخامس: آليات الدفاع النفسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — الترم الثاني • تمريض الصحة النفسية</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>الموضوع الخامس: آليات الدفاع النفسي<span class="en">Topic 5 — Psychological Defense Mechanisms</span></h1>
+    <div class="meta">
+      <span class="pill">40 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ + مقالي</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">أسئلة إضافية شاملة كل أفكار الموضوع: التعريف والأنا، خصائص الآليات الصحية وغير الصحية، الأهداف الستة، والآليات الـ12 — الكبت والقمع والإزاحة والإسقاط والتسامي والتعويض والإنكار والنكوص والإلغاء والتوحد والاستدماج — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (40)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (15)</button>
+      <button class="lvl" data-lvl="hard">صعب (10)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموضوع الخامس</button>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من محتوى المحاضرة وأسئلة امتحانات دبلوم المعاهد الفنية الصحية<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"id": 1, "level": "easy", "type": "mcq", "q": "Defense mechanisms are also called:", "options": ["Ego defense mechanisms, mental mechanisms, or coping mechanisms.", "Physical mechanisms only.", "Social mechanisms only.", "Chemical mechanisms."], "correct": 0, "hint": "Three names, one thing.", "explain": "<b>Defense mechanisms</b> are called <b>ego defense mechanisms or mental mechanisms or coping mechanisms</b>."},
+  {"id": 2, "level": "easy", "type": "mcq", "q": "Defense mechanisms are defined as:", "options": ["The various automatic, involuntary and unconsciously instituted psychological activities by which the unacceptable urges or impulses are excluded from conscious awareness.", "Conscious decisions to face reality.", "Physical exercises to reduce stress.", "Medicines used to treat anxiety."], "correct": 0, "hint": "Automatic, involuntary, unconscious.", "explain": "Defense mechanisms are the various <b>automatic, involuntary and unconsciously instituted psychological activities</b> by which the unacceptable urges or impulses are <b>excluded from conscious awareness</b>."},
+  {"id": 3, "level": "easy", "type": "mcq", "q": "The Ego is trying to maintain balance between:", "options": ["The Id and the super ego.", "The body and the mind.", "The conscious and the physical.", "The patient and the nurse."], "correct": 0, "hint": "Between Id and super ego. (Diploma paper MCQ.)", "explain": "The <b>Ego</b> is trying to maintain balance between <b>ID and super ego</b> by fulfilling its intermediary task — protecting the Id from the dangers of the external world."},
+  {"id": 4, "level": "easy", "type": "mcq", "q": "Repression / selective forgetting is:", "options": ["The involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness.", "A conscious decision to exclude an idea.", "Attributing one's thoughts to another person.", "Refusing to accept reality."], "correct": 0, "hint": "Involuntary — the key word.", "explain": "<b>Repression</b> is the <b>involuntary</b> exclusion of a painful or conflict thought, impulse, or memory from awareness. This is the <b>primary ego defense mechanism</b>."},
+  {"id": 5, "level": "easy", "type": "mcq", "q": "Suppression is when an individual:", "options": ["Involuntarily forgets a painful memory.", "Consciously decides to exclude an idea, desire, or feeling from his thoughts and actions.", "Attributes his thoughts to another person.", "Refuses to accept reality."], "correct": 1, "hint": "Consciously decides. (Bank Unit 6.)", "explain": "<b>Suppression</b>: an individual <b>consciously decides</b> to exclude an idea, desire, feeling, impulses and tendencies from his thoughts and from his actions. It is a <b>deliberate self-control method</b>."},
+  {"id": 6, "level": "easy", "type": "tf", "q": "Projection is attributing one's thoughts or impulses to another person.", "correct": true, "hint": "Your thoughts — given to someone else. (Bank Unit 6.)", "explain": "TRUE — <b>Projection</b> is attributing one's thoughts or impulses to another person. In common use, this is limited to unacceptable or undesirable impulses."},
+  {"id": 7, "level": "easy", "type": "mcq", "q": "Denial is:", "options": ["An act or communication which partially negates a previous one.", "The individual refuses to accept or to face the reality.", "A person tries to gain something from others and to dominate it.", "Going to the opposite extreme."], "correct": 1, "hint": "Refuses reality. (Bank Unit 6.)", "explain": "<b>Denial</b>: the individual <b>refuses to accept or to face the reality</b>; he protects himself from unpleasant situations or unacceptable conditions."},
+  {"id": 8, "level": "easy", "type": "mcq", "q": "Regression is:", "options": ["An immature way of responding to stress and return to the previous status.", "Attributing one's thoughts to another person.", "Identifying with other's values and norms.", "Using energy in constructive activities."], "correct": 0, "hint": "Going back to earlier ways.", "explain": "<b>Regression</b>: immature way of responding to stress and <b>return to the previous status</b> — in solving difficulties, the individual takes recourse to methods which helped him in an earlier stage of life."},
+  {"id": 9, "level": "easy", "type": "mcq", "q": "Undoing is:", "options": ["An act or communication which partially negates a previous one.", "Refusing to accept reality.", "Going to the opposite extreme.", "Overemphasizing another sphere of activity."], "correct": 0, "hint": "Undo = negate a previous one. (Diploma paper T/F.)", "explain": "<b>Undoing</b>: an act or communication which <b>partially negates a previous one</b>."},
+  {"id": 10, "level": "easy", "type": "mcq", "q": "Sublimation refers to:", "options": ["The individual overcomes his difficulties in the same field.", "The force of an instinctual drive by using the energy in other, usually constructive activities.", "Attributing one's thoughts or impulses to another person.", "Refusing to accept reality."], "correct": 1, "hint": "Energy into something constructive. (Bank Unit 6.)", "explain": "<b>Sublimation</b>: attenuating the force of an instinctual drive by <b>using the energy in other, usually constructive activities</b>."},
+  {"id": 11, "level": "easy", "type": "mcq", "q": "Compensation means:", "options": ["Encountering failure or frustration in some sphere of activity, one overemphasizes another.", "Refusing to accept reality.", "Going to the opposite extreme.", "Returning to an earlier stage of life."], "correct": 0, "hint": "Fail here, shine there.", "explain": "<b>Compensation</b>: encountering failure or frustration in some sphere of activity, one <b>overemphasizes another</b>. The term is also applied to over-correcting for a handicap or limitation."},
+  {"id": 12, "level": "easy", "type": "mcq", "q": "Identification is a psychological act of:", "options": ["Taking other person's achievements as their own to drive satisfaction and success.", "Refusing to accept reality.", "Excluding a painful memory from awareness.", "Using energy in constructive activities."], "correct": 0, "hint": "His achievements become mine.", "explain": "<b>Identification</b> is a psychological act of <b>taking other person's achievements as their own</b> to drive satisfaction and success. They may identify themselves with a person or institution to meet their needs."},
+  {"id": 13, "level": "easy", "type": "mcq", "q": "The act of identifying with other's values and norms to himself is a defense mechanism called:", "options": ["Projection.", "Introjection.", "Sublimation.", "Identification."], "correct": 1, "hint": "Taking in others' values. (Diploma paper MCQ.)", "explain": "<b>Introjection</b> is an act of identifying with <b>other's values and norms to himself</b>. It may lead to serious distorted adaptations when guilty feeling starts to function."},
+  {"id": 14, "level": "easy", "type": "tf", "q": "Undoing mean an act or communication which partially negates a previous one.", "correct": true, "hint": "Undo = negate a previous one. (Diploma paper.)", "explain": "TRUE — <b>undoing</b> means an act or communication which partially negates a previous one."},
+  {"id": 15, "level": "easy", "type": "mcq", "q": "Reaction formation is:", "options": ["Going to the opposite extreme; overcompensation for unacceptable impulses.", "Refusing to accept reality.", "The involuntary exclusion of a painful memory.", "Identifying with other's values."], "correct": 0, "hint": "The opposite extreme.", "explain": "<b>Reaction formation</b>: going to the <b>opposite extreme</b>; overcompensation for unacceptable impulses."},
+  {"id": 16, "level": "med", "type": "mcq", "q": "A client becomes angry toward the nurse after he spoke on the phone with his mother. The nurse recognizes this as:", "options": ["Repression.", "Displacement.", "Rationalization.", "Suppression."], "correct": 1, "hint": "Anger moved from mother to nurse. (Book Q1.)", "explain": "<b>Displacement</b> — shifting the emotional component from one object or idea to another: the anger belongs to the mother, but it lands on the nurse. (Book's own Q1.)"},
+  {"id": 17, "level": "med", "type": "mcq", "q": "An older adult who lives alone tells the nurse, \"I really don't need anyone to talk to. The TV is my best friend.\" The nurse recognizes this as:", "options": ["Denial.", "Projection.", "Regression.", "Displacement."], "correct": 0, "hint": "He denies needing anyone. (Book Q2.)", "explain": "<b>Denial</b> — the individual refuses to accept or to face the reality: he needs people, but says he needs no one. (Book's own Q2.)"},
+  {"id": 18, "level": "med", "type": "mcq", "q": "A client was quite upset when she was pregnant and did not want her child. After the birth, she becomes overly protective and refuses to let anyone else near the infant. This is:", "options": ["Denial.", "Projection.", "Reaction formation.", "Displacement."], "correct": 2, "hint": "Opposite of what she felt. (Book Q3.)", "explain": "<b>Reaction formation</b> — going to the opposite extreme: she did not want the child, so she overcompensates with over-protection. (Book's own Q3.)"},
+  {"id": 19, "level": "med", "type": "mcq", "q": "A 16-year-old client tells the nurse therapist that her parents are irresponsible and do not care about her feelings. This is an example of:", "options": ["Regression.", "Reaction formation.", "Projection.", "Introjection."], "correct": 2, "hint": "She attributes her own feelings to them. (Book Q5.)", "explain": "<b>Projection</b> — attributing one's thoughts or impulses to another person. (Book's own Q5.)"},
+  {"id": 20, "level": "med", "type": "mcq", "q": "Three days after a stressful incident, a client can no longer remember what there was to worry about. This inability to recall is an example of:", "options": ["Denial.", "Repression.", "Regression.", "Compensation."], "correct": 1, "hint": "Involuntary forgetting. (Book Q6.)", "explain": "<b>Repression</b> — the involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness. (Book's own Q6.)"},
+  {"id": 21, "level": "med", "type": "mcq", "q": "The superego is the part of the self that says:", "options": ["I like what I want.", "I want what I want.", "I should not want that.", "I can wait for what I want."], "correct": 2, "hint": "The moral voice. (Book Q4.)", "explain": "The <b>superego</b> is the part of the self that says: <b>\"I should not want that.\"</b> (Book's own Q4.)"},
+  {"id": 22, "level": "med", "type": "mcq", "q": "Freud called the structure of personality that represents our basic drives:", "options": ["The Id.", "The Ego.", "The Superego.", "The unconscious."], "correct": 0, "hint": "Basic drives = Id. (Book Q7.)", "explain": "<b>The Id</b> — Freud's structure of personality that represents our basic drives. The Ego balances it against the super ego. (Book's own Q7.)"},
+  {"id": 23, "level": "med", "type": "mcq", "q": "Displacement physiological symptoms: a person with anxiety experiences:", "options": ["Breathing problem and change in pulse pattern.", "Loss of appetite only.", "Fever and cough.", "Skin rash."], "correct": 0, "hint": "Breathing + pulse.", "explain": "Displacement physiological symptoms: a person with anxiety experiences <b>breathing problem and change in pulse pattern</b>."},
+  {"id": 24, "level": "med", "type": "mcq", "q": "Displacement to change stimuli — phobias are:", "options": ["Fear of unexplained feelings or ideas.", "Fear of heights only.", "Fear of animals only.", "Fear of water only."], "correct": 0, "hint": "Fear of unexplained feelings.", "explain": "Displacement to change stimuli: <b>phobias — fear of unexplained feelings or ideas</b>."},
+  {"id": 25, "level": "med", "type": "mcq", "q": "Direct compensation means:", "options": ["With unusual efforts, the individual overcomes his difficulties in the same field.", "The individual overemphasizes a different field.", "The individual refuses to accept reality.", "The individual returns to an earlier stage of life."], "correct": 0, "hint": "Same field, unusual efforts.", "explain": "<b>Direct compensation</b>: with unusual efforts, the individual overcomes his difficulties in the <b>same field</b>. (General compensation overemphasizes <i>another</i> field.)"},
+  {"id": 26, "level": "med", "type": "tf", "q": "Defense mechanisms are used by almost all individuals in the process of adjustment.", "correct": true, "hint": "Almost everyone uses them.", "explain": "TRUE — defense mechanisms are used by <b>almost all individuals</b> in the process of adjustment, exhibited in the everyday behavior of normal people."},
+  {"id": 27, "level": "med", "type": "mcq", "q": "Defense mechanisms usually act at:", "options": ["The conscious level only.", "The unconscious or subconscious level.", "The physical level only.", "The social level only."], "correct": 1, "hint": "Usually unconscious.", "explain": "A defense mechanism will be used in all levels of mind, either consciously or unconsciously, but <b>usually acts at the unconscious or subconscious level</b> to compromise solutions."},
+  {"id": 28, "level": "med", "type": "mcq", "q": "One purpose of defense mechanisms is to:", "options": ["Protect the individual against psychological threats related to ego.", "Increase anxiety.", "Destroy self-esteem.", "Remove all memories."], "correct": 0, "hint": "Protection from threats to the ego.", "explain": "Purposes include: they <b>protect the individual against psychological threats related to ego</b>, and reduce the distress and anxiety caused by frustration and conflict."},
+  {"id": 29, "level": "med", "type": "mcq", "q": "Which of the following is a purpose of defense mechanisms?", "options": ["Provides psychic energy in keeping unwanted thoughts away from awareness.", "Makes the person forget everything.", "Stops all feelings.", "Prevents any adaptation."], "correct": 0, "hint": "Energy to keep thoughts away.", "explain": "<b>Provides psychic energy in keeping unwanted thoughts away from awareness</b> is one of the six purposes listed in the lecture."},
+  {"id": 30, "level": "med", "type": "tf", "q": "Fixation is an act of identifying with other's values and norms to himself.", "correct": false, "hint": "Values and norms to himself = introjection. (Bank Unit 6.)", "explain": "FALSE — identifying with other's values and norms to himself is <b>introjection</b>, not fixation."},
+  {"id": 31, "level": "hard", "type": "mcq", "q": "Defense mechanisms are healthy only when they:", "options": ["Protect self esteem against psychological dangers.", "Are unable to modify abnormal behavior.", "Are away from reality.", "Develop inferiority feelings, insecurity and lack self-confidence."], "correct": 0, "hint": "Protects self-esteem. (Bank Unit 6.)", "explain": "Defense mechanisms are healthy only when they <b>protect self esteem against psychological dangers</b> (and form acceptable behavior, change the external environment, modify and reach felt needs). The other options are the <b>unhealthy</b> signs."},
+  {"id": 32, "level": "hard", "type": "mcq", "q": "Which of the following is a sign that a defense mechanism is UNHEALTHY?", "options": ["It forms acceptable behavior.", "It is away from reality.", "It protects self-esteem.", "It modifies and reaches felt needs."], "correct": 1, "hint": "Away from reality = unhealthy.", "explain": "Defense mechanisms are unhealthy when they are <b>away from reality</b>, unable to modify abnormal behavior, interfere with maintenance of self-image, or develop inferiority feelings and insecurity."},
+  {"id": 33, "level": "hard", "type": "mcq", "q": "What is the key difference between repression and suppression?", "options": ["Repression is voluntary and suppression is involuntary.", "Repression is involuntary and unconscious; suppression is conscious and deliberate.", "There is no difference.", "Repression is healthy and suppression is always unhealthy."], "correct": 1, "hint": "Involuntary vs deliberate.", "explain": "<b>Repression</b> is the <b>involuntary</b> exclusion of a painful thought from awareness; <b>suppression</b> is when the individual <b>consciously decides</b> to exclude it — a deliberate self-control method."},
+  {"id": 34, "level": "hard", "type": "tf", "q": "Reduces emotional involvement, disappointments and protects the individual from harmful situation is undoing.", "correct": false, "hint": "Undoing negates a previous act. (Bank Unit 6.)", "explain": "FALSE — <b>undoing</b> is an act or communication which partially negates a previous one. The statement does not describe undoing."},
+  {"id": 35, "level": "hard", "type": "mcq", "q": "Sublimation is often combined with other mechanisms, among them:", "options": ["Aim inhibition, displacement, and symbolization.", "Denial, regression, and fixation.", "Projection, introjection, and compensation.", "Repression, suppression, and denial."], "correct": 0, "hint": "Aim inhibition, displacement, symbolization.", "explain": "<b>Sublimation</b> is often combined with other mechanisms, among them <b>aim inhibition, displacement, and symbolization</b>."},
+  {"id": 36, "level": "hard", "type": "mcq", "q": "The individual will feel secure when:", "options": ["Adjustments are in use.", "All defense mechanisms stop.", "He faces reality without any defense.", "He forgets everything."], "correct": 0, "hint": "When defenses are working, he feels secure.", "explain": "The individual will <b>feel secure when adjustments are in use</b>."},
+  {"id": 37, "level": "hard", "type": "mcq", "q": "Defense mechanisms maintain balance and:", "options": ["Mould the personality of an individual.", "Destroy the personality.", "Stop all learning.", "Remove the ego."], "correct": 0, "hint": "They shape personality.", "explain": "Defense mechanisms <b>maintain balance and mould the personality</b> of an individual."},
+  {"id": 38, "level": "hard", "type": "mcq", "q": "\"A change in the object by which an instinctual drive is to be satisfied\" is the definition of:", "options": ["Displacement.", "Projection.", "Sublimation.", "Regression."], "correct": 0, "hint": "Change in the object.", "explain": "<b>Displacement / transference</b>: a change in the object by which an instinctual drive is to be satisfied — shifting the emotional component from one object or idea to another."},
+  {"id": 39, "level": "hard", "type": "mcq", "q": "Write the scientific term: \"The involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness.\"", "options": ["Repression.", "Suppression.", "Denial.", "Projection."], "correct": 0, "hint": "Involuntary exclusion. (Bank Unit 6.)", "explain": "<b>Repression / selective forgetting</b> — the involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness. (Bank Unit 6, scientific term.)"},
+  {"id": 40, "level": "hard", "type": "written", "q": "List the twelve psychological defense mechanisms.", "model": "1) Repression / selective forgetting.\n2) Reaction formation.\n3) Suppression.\n4) Displacement / transference.\n5) Projection.\n6) Sublimation.\n7) Compensation.\n8) Denial.\n9) Regression.\n10) Undoing.\n11) Identification.\n12) Introjection.", "hint": "Repression, reaction formation, suppression, displacement, projection, sublimation, compensation, denial, regression, undoing, identification, introjection.", "explain": "The twelve are: <b>1) Repression, 2) Reaction formation, 3) Suppression, 4) Displacement, 5) Projection, 6) Sublimation, 7) Compensation, 8) Denial, 9) Regression, 10) Undoing, 11) Identification, 12) Introjection</b>."}
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_topic5_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 40 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=40);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl);
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+});
+refreshHome();
+</script>
+</body>
+</html>
