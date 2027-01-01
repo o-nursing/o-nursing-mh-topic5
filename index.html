@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 37 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. Define ego defense mechanisms and define the Ego.</summary><p>Ego defence mechanisms protect the individual from anxiety or psychological conflict. The ego mediates between the id, the superego and external reality.</p><small>Memo pp. 32</small></details><details dir="ltr"><summary>14. List the characteristics of defense mechanisms when they are healthy and when they are unhealthy.</summary><p>Healthy defences protect self-esteem, allow acceptable behaviour and help the person adapt and meet needs. Unhealthy defences interfere with adaptation, reality testing or self-image and may contribute to insecurity and loss of confidence.</p><small>Memo pp. 32-33</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -831,11 +838,11 @@ const QUESTIONS = [
    "I should not want that.",
    "I can wait for what I want."
   ],
-  "correct": -1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "السؤال ده معلّق بانتظار المحاضر: سؤال من المصدر خارج الشرح، ومفيش إجابة معتمدة في المذكرة، فمش هنخترع إجابة.",
-  "src": "Transferred from the memo — Topic 5 question page (Q4)",
-  "pending": true
+  "correct": 2,
+  "hint": "Think of the part of the self that represents moral standards.",
+  "explain": "The superego judges desires against moral standards. The word “should” signals a moral judgment about the desire.",
+  "src": "Course book, PDF p.30, Q4 | Answer selected for this edition",
+  "pending": false
  },
  {
   "id": "T5-MCQ-Q10",
@@ -849,9 +856,9 @@ const QUESTIONS = [
    "The patient and the nurse."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الأنا بتحافظ على التوازن بين الهو والأنا العليا.",
-  "src": "Transferred from the memo — Topic 5 question page (Q10)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.32 | PDF p.33",
+  "explain": "Is trying to maintain balance between ID and super ego by fulfilling its intermediary task by protecting Id from the dangers of the external world. (Memo p.32 | PDF p.33)",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-MCQ-Q11",
@@ -865,9 +872,9 @@ const QUESTIONS = [
    "Suppression."
   ],
   "correct": 3,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "فخ: consciously decides يعني قمع Suppression واعي ومتعمد، مش كبت.",
-  "src": "Transferred from the memo — Topic 5 question page (Q11)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "3 — Suppression — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-MCQ-Q12",
@@ -881,9 +888,9 @@ const QUESTIONS = [
    "Refusing to accept reality."
   ],
   "correct": 1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "التسامي: تخفيف قوة الدافع باستخدام طاقته في أنشطة بنّاءة.",
-  "src": "Transferred from the memo — Topic 5 question page (Q12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "Attenuating the force of an instinctual drive by using the energy in other, usually constructive activities, Sublimation is often combined with other mechanisms, among them aim inhibition, displacement, and symbolization. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-MCQ-Q13",
@@ -897,9 +904,9 @@ const QUESTIONS = [
    "Returning to an earlier stage of life."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "التعويض: فشل في مجال، فمبالغة في مجال تاني.",
-  "src": "Transferred from the memo — Topic 5 question page (Q13)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Encountering failure or frustration in some sphere of activity, one overemphasizes another. The term is also applied to the process of over-correcting for a handicap or limitation. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-MCQ-Q14",
@@ -913,9 +920,9 @@ const QUESTIONS = [
    "Going to the opposite extreme."
   ],
   "correct": 1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الإنكار: رفض قبول الواقع أو مواجهته.",
-  "src": "Transferred from the memo — Topic 5 question page (Q14)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "The individual refuse to accept or to face the reality, he protect himself from unpleasant situations or unacceptable conditions. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-MCQ-Q15",
@@ -929,9 +936,9 @@ const QUESTIONS = [
    "Using energy in constructive activities."
   ],
   "correct": 0,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "النكوص: رد غير ناضج على الضغط ورجوع لحالة سابقة.",
-  "src": "Transferred from the memo — Topic 5 question page (Q15)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Immature way of responding to stress and return to the previous status, in solving difficulties, an individual takes recourse to those methods which helped the individual in earlier stage of life. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-MCQ-Q16",
@@ -945,9 +952,9 @@ const QUESTIONS = [
    "Identification."
   ],
   "correct": 1,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "الاستدماج: التوحد مع قيم ومعايير الآخرين وضمها لنفسه.",
-  "src": "Transferred from the memo — Topic 5 question page (Q16)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Introjection is an act of identifying with other’s values and norms to himself. It may lead to serious distorted adaptations when guilty feeling starts to function. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-TF-Q19",
@@ -955,9 +962,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Undoing mean an act or communication which partially negates a previous one.",
   "correct": true,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
-  "explain": "صح — الإلغاء فعل أو كلام بيلغي جزئيًا فعل أو كلام سابق.",
-  "src": "Transferred from the memo — Topic 5 question page (Q19)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.35 | PDF p.36",
+  "explain": "An act or communication which partially negates a previous one. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-TF-Q20",
@@ -965,9 +972,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Fixation is an act of identifying with other's values and norms to himself.",
   "correct": false,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — ده تعريف الاستدماج Introjection؛ التثبيت Fixation الوقوف عند مرحلة مبكرة بأنماط طفولية.",
-  "src": "Transferred from the memo — Topic 5 question page (Q20)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-TF-Q21",
@@ -975,9 +982,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Reduces emotional involvement, disappointments and protects the individual from harmful situation is undoing.",
   "correct": false,
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — الجملة دي مش تعريف الإلغاء Undoing في المذكرة؛ الإلغاء فعل أو كلام بيلغي جزئيًا اللي قبله.",
-  "src": "Transferred from the memo — Topic 5 question page (Q21)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "L-T5-Written-Q26",
@@ -985,9 +992,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the purposes of defense mechanisms.",
   "model": "They protect the individual against psychological threats related to ego. Reduce the distress and anxiety caused by frustration and conflict by using devices. Preserves inner harmony and helps the individual to make adaptation to distressing experiences. To find justification in realistic ways for problem solving. Provides psychic energy in keeping unwanted thoughts away from awareness. Individuals may forget some of their most unpleasant problems and partially find effective ways of dealing with situations.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.32-36 | Topic 5",
   "explain": "They protect the individual against psychological threats related to ego. Reduce the distress and anxiety caused by frustration and conflict by using devices. Preserves inner harmony and helps the individual to make adaptation to distressing experiences. To find justification in realistic ways for problem solving. Provides psychic energy in keeping unwanted thoughts away from awareness. Individuals may forget some of their most unpleasant problems and partially find effective ways of dealing with situations.",
-  "src": "Transferred from the memo — Topic 5 question page (Q26); model answer from memo p.41, Purposes of Defense Mechanisms"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "L-T5-Written-Q27",
@@ -995,9 +1002,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Write the scientific term: A state of the involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness.",
   "model": "Repression (selective forgetting).",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo p.34 | PDF p.35",
   "explain": "Repression (selective forgetting).",
-  "src": "Transferred from the memo — Topic 5 question page (Q27); model answer from memo p.42, Repression"
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "L-T5-Written-Q28",
@@ -1005,9 +1012,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Write the scientific term: Shifting the emotional component from one object or idea to another.",
   "model": "Displacement (transference).",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo p.34 | PDF p.35",
   "explain": "Displacement (transference).",
-  "src": "Transferred from the memo — Topic 5 question page (Q28); model answer from memo p.42, Displacement"
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "L-T5-Written-Q29",
@@ -1015,9 +1022,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Write the scientific term: Going to the opposite extreme; overcompensation for unacceptable impulses.",
   "model": "Reaction formation.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo p.34 | PDF p.35",
   "explain": "Reaction formation.",
-  "src": "Transferred from the memo — Topic 5 question page (Q29); model answer from memo p.42, Reaction formation"
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "L-T5-Written-Q30",
@@ -1025,9 +1032,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "List the twelve psychological defense mechanisms.",
   "model": "1. Repression / selective forgetting. 2. Reaction formation. 3. Suppression. 4. Displacement / transference. 5. Projection. 6. Sublimation. 7. Compensation. 8. Denial. 9. Regression. 10. Undoing. 11. Identification. 12. Introjection.",
-  "hint": "This question comes from the topic question page in the memo — think about which section it tests before you choose.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.32-36 | Topic 5",
   "explain": "1. Repression / selective forgetting. 2. Reaction formation. 3. Suppression. 4. Displacement / transference. 5. Projection. 6. Sublimation. 7. Compensation. 8. Denial. 9. Regression. 10. Undoing. 11. Identification. 12. Introjection.",
-  "src": "Transferred from the memo — Topic 5 question page (Q30); model answer from memo pp.42-43, Types of Defense Mechanisms 1-12"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-01",
@@ -1041,9 +1048,9 @@ const QUESTIONS = [
    "Physical mechanisms."
   ],
   "correct": 3,
-  "hint": "Review the memo section '1. Introduction and Definition' (p.40) — the answer is stated there.",
+  "hint": "Identify the exception. Check which options belong to the same group. Memo pp.32-36 | Topic 5",
   "explain": "أسماؤها: آليات دفاع الأنا، أو الآليات العقلية، أو آليات التكيف.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-02",
@@ -1057,9 +1064,9 @@ const QUESTIONS = [
    "Self esteem."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction and Definition' (p.40) — the answer is stated there.",
-  "explain": "العقبات اللي تأخر الهدف أو تمنعه بتسبب ضيق عاطفي.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.32 | PDF p.33",
+  "explain": "If any hurdles or obstacles occur in his activities which lead in delay or not achieving the goal, it results in emotional distress. (Memo p.32 | PDF p.33)",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-GEN-03",
@@ -1073,9 +1080,9 @@ const QUESTIONS = [
    "Other people only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '1. Introduction and Definition' (p.40) — the answer is stated there.",
-  "explain": "وسيلة وقائية ضد الأخطار النفسية للحفاظ على الاتساق الداخلي.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.32 | PDF p.33",
+  "explain": "The protective device or the mental capacities used by the individual against psychological dangers in order to maintain inner harmony and the efforts made by the individual to reach the goal or said objective. (Memo p.32 | PDF p.33)",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-GEN-04",
@@ -1089,9 +1096,9 @@ const QUESTIONS = [
    "Reality testing."
   ],
   "correct": 0,
-  "hint": "Review the memo section 'Ego' (p.40) — the answer is stated there.",
-  "explain": "الأنا وسيط وبيحمي الهو من أخطار العالم الخارجي.",
-  "src": "Memo p.40 — Ego"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.32 | PDF p.33",
+  "explain": "Is trying to maintain balance between ID and super ego by fulfilling its intermediary task by protecting Id from the dangers of the external world. (Memo p.32 | PDF p.33)",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-GEN-05",
@@ -1105,9 +1112,9 @@ const QUESTIONS = [
    "Are unable to modify abnormal behavior."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.32-36 | Topic 5",
   "explain": "صحية لما تكوّن سلوك مقبول وتحمي تقدير الذات.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-06",
@@ -1121,9 +1128,9 @@ const QUESTIONS = [
    "Are away from reality."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
-  "explain": "من علامات الصحة: القدرة على تغيير البيئة الخارجية.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.33 | PDF p.34",
+  "explain": "Able to change the external environment. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-07",
@@ -1137,9 +1144,9 @@ const QUESTIONS = [
    "Modify and reach felt needs."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.32-36 | Topic 5",
   "explain": "غير صحية لما تبعد عن الواقع.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-08",
@@ -1153,9 +1160,9 @@ const QUESTIONS = [
    "Form acceptable behavior."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
-  "explain": "غير صحية لما تطوّر مشاعر دونية وعدم أمان ونقص ثقة.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.33 | PDF p.34",
+  "explain": "Develop inferiority feelings, insecurity and lacks self confidence. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-09",
@@ -1169,9 +1176,9 @@ const QUESTIONS = [
    "The social level only."
   ],
   "correct": 0,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
-  "explain": "عادة بتشتغل على مستوى اللاوعي أو ما تحت الوعي.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.33 | PDF p.34",
+  "explain": "Defense mechanism will be used in all level of mind either consciously or unconsciously but usually acts at the unconscious or subconscious level to compromise solutions. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-10",
@@ -1185,9 +1192,9 @@ const QUESTIONS = [
    "Prevent all adaptation."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. Purposes of Defense Mechanisms' (p.41) — the answer is stated there.",
-  "explain": "بتحمي الشخص من التهديدات النفسية المتعلقة بالأنا.",
-  "src": "Memo p.41 — 3. Purposes of Defense Mechanisms"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.33 | PDF p.34",
+  "explain": "They protect the individual against psychological threats related to ego. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-11",
@@ -1201,9 +1208,9 @@ const QUESTIONS = [
    "Acceptable behavior."
   ],
   "correct": 0,
-  "hint": "Review the memo section '3. Purposes of Defense Mechanisms' (p.41) — the answer is stated there.",
-  "explain": "بتقلل الضيق والقلق الناتج عن الإحباط والصراع.",
-  "src": "Memo p.41 — 3. Purposes of Defense Mechanisms"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.33 | PDF p.34",
+  "explain": "Reduce the distress and anxiety caused by frustration and conflict by using devices. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-12",
@@ -1217,9 +1224,9 @@ const QUESTIONS = [
    "Projection."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "الكبت هو آلية دفاع الأنا الأساسية.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "1 — Repression / selective forgetting — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-13",
@@ -1233,9 +1240,9 @@ const QUESTIONS = [
    "Aim inhibition."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "الكبت بيتسمى كمان النسيان الانتقائي.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "1 — Repression / selective forgetting — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-14",
@@ -1249,9 +1256,9 @@ const QUESTIONS = [
    "Undoing."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "التكوين العكسي: تصرف معاكس تمامًا ومبالغ فيه.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "2 — Reaction formation — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-15",
@@ -1265,9 +1272,9 @@ const QUESTIONS = [
    "A return to a previous status."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "فخ: القمع طريقة ضبط نفس متعمدة وواعية؛ الكبت لاإرادي.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "An individual consciously decides to exclude an idea, desire, feeling impulses and tendencies from his thoughts and from his actions. It is a deliberate self control method. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-16",
@@ -1281,9 +1288,9 @@ const QUESTIONS = [
    "Identification."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "الإزاحة بتتسمى كمان النقل Transference.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "4 — Displacement / transference — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-17",
@@ -1297,9 +1304,9 @@ const QUESTIONS = [
    "Undoing."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.32-36 | Topic 5",
   "explain": "دي الأعراض الفسيولوجية للإزاحة.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-18",
@@ -1313,9 +1320,9 @@ const QUESTIONS = [
    "Identification."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo pp.32-36 | Topic 5",
   "explain": "الرهاب مثال على إزاحة لتغيير المثيرات.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-19",
@@ -1329,9 +1336,9 @@ const QUESTIONS = [
    "Values and norms."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "الإسقاط بيقتصر في الاستخدام الشائع على الدوافع غير المقبولة.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "Attributing one&#x27;s thoughts or impulses to another person. In common use, this is limited to unacceptable or undesirable impulses. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-20",
@@ -1345,9 +1352,9 @@ const QUESTIONS = [
    "Projection and introjection."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "التسامي بيتجمع مع تثبيط الهدف والإزاحة والترميز.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "Attenuating the force of an instinctual drive by using the energy in other, usually constructive activities, Sublimation is often combined with other mechanisms, among them aim inhibition, displacement, and symbolization. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-21",
@@ -1361,9 +1368,9 @@ const QUESTIONS = [
    "Returning to an earlier stage."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "التعويض المباشر: التغلب على الصعوبة في نفس المجال بجهود غير عادية.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "With unusual efforts, the individual overcomes his difficulties in the same field. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-22",
@@ -1377,9 +1384,9 @@ const QUESTIONS = [
    "Self esteem."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "الإنكار بيحمي من المواقف غير السارة أو الظروف غير المقبولة.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "The individual refuse to accept or to face the reality, he protect himself from unpleasant situations or unacceptable conditions. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-23",
@@ -1393,9 +1400,9 @@ const QUESTIONS = [
    "Logical-sounding reasons."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "النكوص: الرجوع لطرق ساعدته في مرحلة سابقة من حياته.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Immature way of responding to stress and return to the previous status, in solving difficulties, an individual takes recourse to those methods which helped the individual in earlier stage of life. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-24",
@@ -1409,9 +1416,9 @@ const QUESTIONS = [
    "Compensation."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "التوحد: أخذ إنجازات غيره كأنها إنجازاته.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Identification is a psychological act of taking other person’s achievements as their own to drive satisfaction and success. They may identify themselves with a person or institution to meet their needs. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-25",
@@ -1425,9 +1432,9 @@ const QUESTIONS = [
    "Needs are reached."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "الاستدماج ممكن يعمل تكيّف مختل لما الشعور بالذنب يبدأ يأثر.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Introjection is an act of identifying with other’s values and norms to himself. It may lead to serious distorted adaptations when guilty feeling starts to function. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-26",
@@ -1441,9 +1448,9 @@ const QUESTIONS = [
    "Undoing."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "التبرير: أسباب شكلها منطقي لكنها مش السبب الحقيقي. دي من الإضافات التوضيحية في المذكرة، مش من الـ12.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Rationalization: justifying unacceptable behavior with logical-sounding but false reasons. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-27",
@@ -1457,9 +1464,9 @@ const QUESTIONS = [
    "Identification."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "التثبيت: الوقوف عند مرحلة مبكرة بأنماط طفولية. من الإضافات التوضيحية في المذكرة.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Fixation: remaining stuck at an earlier psychosexual stage, keeping childlike patterns. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-28",
@@ -1473,9 +1480,9 @@ const QUESTIONS = [
    "Displacement."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "الكفّ: حبس الدوافع أو المشاعر أو التصرفات. المذكرة منبّهة إنه مش من آليات الكتاب الـ12 والشرح مضاف للتعريف.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "Inhibition: blocking impulses, feelings, or actions, often through anxiety or inner conflict. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-29",
@@ -1489,9 +1496,9 @@ const QUESTIONS = [
    "Reaction formation."
   ],
   "correct": 0,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "نقل الشحنة العاطفية من هدف لهدف تاني: إزاحة.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.34 | PDF p.35",
+  "explain": "4 — Displacement / transference — (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-30",
@@ -1505,9 +1512,9 @@ const QUESTIONS = [
    "Undoing."
   ],
   "correct": 0,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "فشل في مجال ومبالغة في مجال تاني: تعويض.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Identify the concept being tested and compare each option with its definition. Memo p.35 | PDF p.36",
+  "explain": "7 — Compensation — (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-31",
@@ -1515,9 +1522,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Change is the law of nature, and one has to accommodate and adjust to changes to have a peaceful life.",
   "correct": true,
-  "hint": "Review the memo section '1. Introduction and Definition' (p.40) — the answer is stated there.",
-  "explain": "صح — دي مقدمة الموضوع.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.32 | PDF p.33",
+  "explain": "Change is the law of nature, every moment, change occurs in our life, one has to accommodate and adjust themselves for all those changes or stimuli in order to have peaceful life. (Memo p.32 | PDF p.33)",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-GEN-32",
@@ -1525,9 +1532,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Defense mechanisms exclude unacceptable urges or impulses from conscious awareness.",
   "correct": true,
-  "hint": "Review the memo section '1. Introduction and Definition' (p.40) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "صح — ده نص التعريف.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-33",
@@ -1535,9 +1542,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Defense mechanisms are healthy when they are unable to modify abnormal behavior.",
   "correct": false,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — دي علامة غير صحية.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-34",
@@ -1545,9 +1552,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Defense mechanisms are exhibited in the everyday behavior of normal people.",
   "correct": true,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
-  "explain": "صح — بتظهر في السلوك اليومي للناس الطبيعيين.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.33 | PDF p.34",
+  "explain": "Used by almost all individuals in the process of adjustment, exhibited in the everyday behavior of normal people. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-35",
@@ -1555,9 +1562,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "The individual will feel secure when adjustment mechanisms are in use.",
   "correct": true,
-  "hint": "Review the memo section '2. Characteristics: healthy and unhealthy defense mechanisms' (p.41) — the answer is stated there.",
-  "explain": "صح — الشخص بيحس بالأمان لما آليات التكيف شغالة.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.33 | PDF p.34",
+  "explain": "The individual will feel secure when adjustment are in use. (Memo p.33 | PDF p.34)",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-GEN-36",
@@ -1565,9 +1572,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Repression is a conscious, deliberate decision to exclude an idea from thoughts.",
   "correct": false,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — فخ: ده القمع؛ الكبت استبعاد لاإرادي من الوعي.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-37",
@@ -1575,9 +1582,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Suppression is a deliberate self control method.",
   "correct": true,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "صح — القمع ضبط نفس متعمد وواعي.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.34 | PDF p.35",
+  "explain": "An individual consciously decides to exclude an idea, desire, feeling impulses and tendencies from his thoughts and from his actions. It is a deliberate self control method. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-38",
@@ -1585,9 +1592,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Projection is attributing one’s thoughts or impulses to another person.",
   "correct": true,
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
-  "explain": "صح — ده تعريف الإسقاط.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.34 | PDF p.35",
+  "explain": "Attributing one&#x27;s thoughts or impulses to another person. In common use, this is limited to unacceptable or undesirable impulses. (Memo p.34 | PDF p.35)",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-GEN-39",
@@ -1595,9 +1602,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Compensation is also applied to over-correcting for a handicap or limitation.",
   "correct": true,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
-  "explain": "صح — التعويض يشمل المبالغة في تعويض عجز أو محدودية.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo p.35 | PDF p.36",
+  "explain": "Encountering failure or frustration in some sphere of activity, one overemphasizes another. The term is also applied to the process of over-correcting for a handicap or limitation. (Memo p.35 | PDF p.36)",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-GEN-40",
@@ -1605,9 +1612,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Identification is identifying with other’s values and norms to himself.",
   "correct": false,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — ده الاستدماج؛ التوحد أخذ إنجازات غيره كأنها إنجازاته.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-41",
@@ -1615,9 +1622,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Rationalization, fixation and inhibition are among the twelve defense mechanisms of the book.",
   "correct": false,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — المذكرة موضحة إنهم إضافات توضيحية وبيظهروا كاختيارات، مش من الـ12.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-42",
@@ -1625,9 +1632,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Defense mechanisms preserve inner harmony and help adaptation to distressing experiences.",
   "correct": true,
-  "hint": "Review the memo section '3. Purposes of Defense Mechanisms' (p.41) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "صح — من أهداف آليات الدفاع.",
-  "src": "Memo p.41 — 3. Purposes of Defense Mechanisms"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-GEN-43",
@@ -1635,9 +1642,9 @@ const QUESTIONS = [
   "type": "tf",
   "q": "Undoing is going to the opposite extreme.",
   "correct": false,
-  "hint": "Review the memo section '5. Types of Defense Mechanisms (7-12)' (p.43) — the answer is stated there.",
+  "hint": "Compare the statement with the definition. Check the subject and any words that make it absolute. Memo pp.32-36 | Topic 5",
   "explain": "غلط — الذهاب للطرف المعاكس هو التكوين العكسي؛ الإلغاء بيلغي جزئيًا فعل أو كلام سابق.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "L-T5-GEN-44",
@@ -1645,9 +1652,9 @@ const QUESTIONS = [
   "type": "written",
   "q": "Compare repression and suppression.",
   "model": "Repression (selective forgetting): the involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness; it is the primary ego defense mechanism. Suppression: an individual consciously decides to exclude an idea, desire, feeling, impulses and tendencies from his thoughts and from his actions; it is a deliberate self control method.",
-  "hint": "Review the memo section '4. Types of Defense Mechanisms (1-6)' (p.42) — the answer is stated there.",
+  "hint": "Start with the main headings, then recall one example for each. Memo pp.32-36 | Topic 5",
   "explain": "Repression (selective forgetting): the involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness; it is the primary ego defense mechanism. Suppression: an individual consciously decides to exclude an idea, desire, feeling, impulses and tendencies from his thoughts and from his actions; it is a deliberate self control method.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "src": "Memo pp.32-36 | Topic 5"
  }
 ];
 const AM_MCQ = [];
@@ -1655,152 +1662,152 @@ const AM_QA = [
  {
   "id": "T5-CARD-01",
   "q": "Define defense mechanisms.",
-  "a": "The various automatic, involuntary and unconsciously instituted psychological activities by which the unacceptable urges or impulses are excluded from conscious awareness. أنشطة لاشعورية تستبعد الدوافع غير المقبولة من الوعي.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "a": "The various automatic, involuntary and unconsciously instituted psychological activities by which the unacceptable urges or impulses are excluded from conscious awareness.\nأنشطة لاشعورية تستبعد الدوافع غير المقبولة من الوعي.",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-CARD-02",
   "q": "What else are defense mechanisms called?",
-  "a": "Ego defense mechanisms, mental mechanisms, or coping mechanisms. آليات دفاع الأنا أو العقلية أو التكيف.",
-  "src": "Memo p.40 — 1. Introduction and Definition"
+  "a": "Ego defense mechanisms, mental mechanisms, or coping mechanisms.\nآليات دفاع الأنا أو العقلية أو التكيف.",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-CARD-03",
   "q": "Define the Ego.",
-  "a": "The Ego tries to maintain balance between the Id and the superego by fulfilling its intermediary task and protecting the Id from the dangers of the external world. الأنا وسيط بين الهو والأنا العليا.",
-  "src": "Memo p.40 — Ego"
+  "a": "The Ego tries to maintain balance between the Id and the superego by fulfilling its intermediary task and protecting the Id from the dangers of the external world.\nالأنا وسيط بين الهو والأنا العليا.",
+  "src": "Memo p.32 | PDF p.33"
  },
  {
   "id": "T5-CARD-04",
   "q": "When are defense mechanisms healthy?",
-  "a": "In frequent use; protect self esteem against psychological dangers; form acceptable behavior; able to change the external environment; modify and reach felt needs. صحية لما تحمي تقدير الذات وتكوّن سلوك مقبول.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "a": "In frequent use; protect self esteem against psychological dangers; form acceptable behavior; able to change the external environment; modify and reach felt needs.\nصحية لما تحمي تقدير الذات وتكوّن سلوك مقبول.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-05",
   "q": "When are defense mechanisms unhealthy?",
-  "a": "Unable to modify abnormal behavior; away from reality; interfere with maintenance of self image; develop inferiority feelings, insecurity and lack of self confidence. غير صحية لما تبعد عن الواقع.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "a": "Unable to modify abnormal behavior; away from reality; interfere with maintenance of self image; develop inferiority feelings, insecurity and lack of self confidence.\nغير صحية لما تبعد عن الواقع.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-06",
   "q": "List the purposes of defense mechanisms.",
-  "a": "Protect against psychological threats related to ego; reduce distress and anxiety from frustration and conflict; preserve inner harmony and adaptation; find justification in realistic ways for problem solving; provide psychic energy to keep unwanted thoughts away; help forget unpleasant problems and deal with situations. ستة أهداف.",
-  "src": "Memo p.41 — 3. Purposes of Defense Mechanisms"
+  "a": "Protect against psychological threats related to ego; reduce distress and anxiety from frustration and conflict; preserve inner harmony and adaptation; find justification in realistic ways for problem solving; provide psychic energy to keep unwanted thoughts away; help forget unpleasant problems and deal with situations.\nستة أهداف.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-07",
   "q": "List the twelve defense mechanisms.",
-  "a": "Repression, reaction formation, suppression, displacement, projection, sublimation, compensation, denial, regression, undoing, identification, introjection. بالترتيب زي المذكرة.",
-  "src": "Memo pp.42-43 — Types of Defense Mechanisms 1-12"
+  "a": "Repression, reaction formation, suppression, displacement, projection, sublimation, compensation, denial, regression, undoing, identification, introjection.\nبالترتيب زي المذكرة.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-08",
   "q": "Repression?",
-  "a": "The involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness; the primary ego defense mechanism, also called selective forgetting. كبت لاإرادي.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "The involuntary exclusion of a painful or conflict thought, impulse, or memory from awareness; the primary ego defense mechanism, also called selective forgetting.\nكبت لاإرادي.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-09",
   "q": "Reaction formation?",
-  "a": "Going to the opposite extreme; overcompensation for unacceptable impulses. تصرف معاكس ومبالغ فيه.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Going to the opposite extreme; overcompensation for unacceptable impulses.\nتصرف معاكس ومبالغ فيه.",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-CARD-10",
   "q": "Trap: repression or suppression?",
-  "a": "Repression: involuntary exclusion from awareness. Suppression: consciously decides to exclude; a deliberate self control method. لو قال consciously decides يبقى قمع، ولو قال involuntary يبقى كبت.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Repression: involuntary exclusion from awareness. Suppression: consciously decides to exclude; a deliberate self control method.\nلو قال consciously decides يبقى قمع، ولو قال involuntary يبقى كبت.",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-CARD-11",
   "q": "Displacement?",
-  "a": "Shifting the emotional component from one object or idea to another; also called transference. نقل المشاعر لهدف تاني.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Shifting the emotional component from one object or idea to another; also called transference.\nنقل المشاعر لهدف تاني.",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-CARD-12",
   "q": "Projection?",
-  "a": "Attributing one’s thoughts or impulses to another person, limited in common use to unacceptable or undesirable impulses. نسبة مشاعرك لغيرك.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Attributing one’s thoughts or impulses to another person, limited in common use to unacceptable or undesirable impulses.\nنسبة مشاعرك لغيرك.",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-CARD-13",
   "q": "Sublimation?",
-  "a": "Attenuating the force of an instinctual drive by using the energy in other, usually constructive activities. تحويل طاقة الدافع لحاجة بنّاءة.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Attenuating the force of an instinctual drive by using the energy in other, usually constructive activities.\nتحويل طاقة الدافع لحاجة بنّاءة.",
+  "src": "Memo p.34 | PDF p.35"
  },
  {
   "id": "T5-CARD-14",
   "q": "Compensation and direct compensation?",
-  "a": "Compensation: encountering failure or frustration in one sphere, one overemphasizes another. Direct compensation: with unusual efforts, overcoming difficulties in the same field. تعويض في مجال تاني، ومباشر في نفس المجال.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Compensation: encountering failure or frustration in one sphere, one overemphasizes another. Direct compensation: with unusual efforts, overcoming difficulties in the same field.\nتعويض في مجال تاني، ومباشر في نفس المجال.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-15",
   "q": "Denial?",
-  "a": "The individual refuses to accept or to face reality, protecting himself from unpleasant situations or unacceptable conditions. رفض الواقع.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "The individual refuses to accept or to face reality, protecting himself from unpleasant situations or unacceptable conditions.\nرفض الواقع.",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-CARD-16",
   "q": "Regression?",
-  "a": "Immature way of responding to stress and return to the previous status, using methods that helped in an earlier stage of life. رجوع لمرحلة سابقة.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Immature way of responding to stress and return to the previous status, using methods that helped in an earlier stage of life.\nرجوع لمرحلة سابقة.",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-CARD-17",
   "q": "Undoing?",
-  "a": "An act or communication which partially negates a previous one. فعل أو كلام بيلغي جزئيًا اللي قبله.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "An act or communication which partially negates a previous one.\nفعل أو كلام بيلغي جزئيًا اللي قبله.",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-CARD-18",
   "q": "Identification?",
-  "a": "Taking another person’s achievements as one’s own to gain satisfaction and success; identifying with a person or institution to meet needs. أخذ إنجازات غيره.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Taking another person’s achievements as one’s own to gain satisfaction and success; identifying with a person or institution to meet needs.\nأخذ إنجازات غيره.",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-CARD-19",
   "q": "Introjection?",
-  "a": "Identifying with other’s values and norms to himself; may lead to distorted adaptations when guilty feeling functions. أخذ قيم غيره.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Identifying with other’s values and norms to himself; may lead to distorted adaptations when guilty feeling functions.\nأخذ قيم غيره.",
+  "src": "Memo p.35 | PDF p.36"
  },
  {
   "id": "T5-CARD-20",
   "q": "Trap: identification or introjection?",
-  "a": "Identification: other’s achievements as your own. Introjection: other’s values and norms into yourself. إنجازات قصاد قيم.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Identification: other’s achievements as your own. Introjection: other’s values and norms into yourself.\nإنجازات قصاد قيم.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-21",
   "q": "Rationalization, fixation, inhibition — status in the memo?",
-  "a": "Rationalization: justifying unacceptable behavior with logical-sounding but false reasons. Fixation: stuck at an earlier psychosexual stage. Inhibition: blocking impulses, feelings, or actions. دول إضافات توضيحية في المذكرة، مش من آليات الكتاب الـ12.",
-  "src": "Memo p.43 — 5. Types of Defense Mechanisms (7-12)"
+  "a": "Rationalization: justifying unacceptable behavior with logical-sounding but false reasons. Fixation: stuck at an earlier psychosexual stage. Inhibition: blocking impulses, feelings, or actions.\nدول إضافات توضيحية في المذكرة، مش من آليات الكتاب الـ12.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-22",
   "q": "At what level do defense mechanisms usually act?",
-  "a": "At the unconscious or subconscious level, to compromise solutions, though they can be used at all levels of mind. عادة لاشعورية.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "a": "At the unconscious or subconscious level, to compromise solutions, though they can be used at all levels of mind.\nعادة لاشعورية.",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-CARD-23",
   "q": "Who uses defense mechanisms?",
-  "a": "Almost all individuals in the process of adjustment; they are exhibited in the everyday behavior of normal people. تقريبًا كل الناس.",
-  "src": "Memo p.41 — 2. Characteristics: healthy and unhealthy defense mechanisms"
+  "a": "Almost all individuals in the process of adjustment; they are exhibited in the everyday behavior of normal people.\nتقريبًا كل الناس.",
+  "src": "Memo p.33 | PDF p.34"
  },
  {
   "id": "T5-CARD-24",
   "q": "Displacement: physiological symptoms and change of stimuli?",
-  "a": "Physiological: anxiety with breathing problems and change in pulse pattern. Change stimuli: phobias, fear of unexplained feelings or ideas. أعراض جسمية ورهاب.",
-  "src": "Memo p.42 — 4. Types of Defense Mechanisms (1-6)"
+  "a": "Physiological: anxiety with breathing problems and change in pulse pattern. Change stimuli: phobias, fear of unexplained feelings or ideas.\nأعراض جسمية ورهاب.",
+  "src": "Memo pp.32-36 | Topic 5"
  },
  {
   "id": "T5-CARD-25",
   "q": "Summary: one line per mechanism group?",
-  "a": "Repression excludes unconsciously, suppression excludes consciously, displacement shifts feelings, projection attributes them to others, sublimation makes them constructive, compensation overemphasizes another field, denial refuses reality, regression returns to an earlier stage. دي خريطة الآليات الأساسية.",
-  "src": "Memo p.47 — Topic summary"
+  "a": "Repression excludes unconsciously, suppression excludes consciously, displacement shifts feelings, projection attributes them to others, sublimation makes them constructive, compensation overemphasizes another field, denial refuses reality, regression returns to an earlier stage.\nدي خريطة الآليات الأساسية.",
+  "src": "Memo pp.32-36 | Topic 5"
  }
 ];
 
@@ -1875,7 +1882,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -2111,10 +2118,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 5   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
